@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cody Cab LLC – Taxi Service in Cody, WY</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --red: #cc1a1a;
+    --red-dark: #991010;
+    --red-light: #e83232;
+    --black: #111111;
+    --white: #ffffff;
+    --cream: #fdf8f0;
+    --checker: #1a1a1a;
+  }
+
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--cream); color: var(--black); overflow-x: hidden; }
+
+  /* ── CHECKER BORDER UTIL ── */
+  .checker-band {
+    height: 28px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--black) 0px, var(--black) 28px,
+      var(--white) 28px, var(--white) 56px
+    );
+    background-size: 56px 28px;
+  }
+  .checker-band.thin { height: 16px; background-size: 32px 16px; background-image: repeating-linear-gradient(90deg, var(--black) 0, var(--black) 16px, var(--white) 16px, var(--white) 32px); }
+
+  /* ── HERO ── */
+  .hero {
+    background: var(--red);
+    padding: 0;
+    overflow: hidden;
+    position: relative;
+  }
+  .hero-top {
+    background: var(--black);
+    padding: 28px 24px 20px;
+    text-align: center;
+  }
+  .hero-top h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(52px, 14vw, 96px);
+    letter-spacing: 4px;
+    color: var(--red);
+    text-shadow: 3px 3px 0 #000, -1px -1px 0 #000;
+    line-height: 1;
+  }
+  .hero-top .tagline {
+    color: #bbb;
+    font-size: 13px;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    margin-top: 6px;
+  }
+
+  /* ── ROAD SCENE ── */
+  .road-scene {
+    background: var(--black);
+    position: relative;
+    height: 180px;
+    overflow: hidden;
+  }
+  /* road surface */
+  .road {
+    position: absolute;
+    bottom: 0; left: 0; right: 0;
+    height: 70px;
+    background: #2a2a2a;
+  }
+  /* dashed center line */
+  .road-line {
+    position: absolute;
+    bottom: 30px; left: 0; right: 0;
+    height: 6px;
+    background: repeating-linear-gradient(90deg, #f5c200 0, #f5c200 40px, transparent 40px, transparent 80px);
+    animation: roadScroll 1s linear infinite;
+  }
+  @keyframes roadScroll {
+    from { background-position: 0 0; }
+    to { background-position: -80px 0; }
+  }
+
+  /* ── CAB SVG ANIMATION ── */
+  .cab-wrapper {
+    position: absolute;
+    bottom: 52px;
+    left: -300px;
+    width: 280px;
+    animation: driveIn 2.2s cubic-bezier(0.25,0.46,0.45,0.94) forwards, idle 0.18s ease-in-out 2.2s infinite alternate;
+  }
+  @keyframes driveIn {
+    0%   { left: -300px; }
+    100% { left: calc(50% - 140px); }
+  }
+  @keyframes idle {
+    from { transform: translateY(0px); }
+    to   { transform: translateY(-2px); }
+  }
+
+  /* wheels spin */
+  .wheel { transform-box: fill-box; transform-origin: center; animation: spin 0.4s linear infinite; }
+  @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+
+  /* ── SMOKE ── */
+  .smoke-container {
+    position: absolute;
+    bottom: 90px;
+    left: -300px;
+    animation: driveIn 2.2s cubic-bezier(0.25,0.46,0.45,0.94) forwards;
+    pointer-events: none;
+  }
+  .puff {
+    position: absolute;
+    border-radius: 50%;
+    background: rgba(200,200,200,0.55);
+    animation: puffUp 1.4s ease-out infinite;
+    transform-origin: center bottom;
+  }
+  .puff1 { width: 22px; height: 22px; left: -18px; bottom: 0; animation-delay: 0s; }
+  .puff2 { width: 16px; height: 16px; left: -38px; bottom: 0; animation-delay: 0.3s; }
+  .puff3 { width: 12px; height: 12px; left: -54px; bottom: 0; animation-delay: 0.6s; }
+  @keyframes puffUp {
+    0%   { transform: scale(0.4) translateY(0); opacity: 0.7; }
+    60%  { opacity: 0.4; }
+    100% { transform: scale(2.2) translateY(-28px); opacity: 0; }
+  }
+
+  /* ── CTA BAR ── */
+  .cta-bar {
+    background: var(--red-dark);
+    padding: 22px 24px;
+    text-align: center;
+  }
+  .cta-bar a {
+    display: inline-block;
+    background: var(--white);
+    color: var(--red-dark);
+    font-weight: 700;
+    font-size: 17px;
+    padding: 14px 40px;
+    border-radius: 6px;
+    text-decoration: none;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, color 0.2s;
+  }
+  .cta-bar a:hover { background: #f5c200; color: #111; }
+  .cta-sub {
+    color: rgba(255,255,255,0.75);
+    font-size: 13px;
+    margin-top: 10px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ── SECTIONS ── */
+  .section { padding: 52px 28px; }
+  .section-white { background: var(--white); }
+  .section-cream { background: var(--cream); }
+  .section-black { background: var(--black); color: var(--white); }
+  .section-red { background: var(--red); color: var(--white); text-align: center; }
+
+  .label {
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 3px;
+    text-transform: uppercase;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+  .section-black .label { color: #f5c200; }
+  .section-red .label { color: rgba(255,255,255,0.7); }
+
+  h2 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(32px, 8vw, 48px);
+    letter-spacing: 1.5px;
+    line-height: 1;
+    margin-bottom: 20px;
+  }
+
+  /* ── FEATURES GRID ── */
+  .features {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 8px;
+  }
+  .feature-card {
+    background: var(--cream);
+    border-radius: 10px;
+    padding: 20px 16px;
+    border: 2px solid var(--black);
+    position: relative;
+    overflow: hidden;
+  }
+  .feature-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 5px;
+    background: var(--red);
+  }
+  .feature-icon { font-size: 30px; margin-bottom: 10px; display: block; }
+  .feature-card h3 { font-size: 14px; font-weight: 700; margin-bottom: 4px; }
+  .feature-card p { font-size: 12px; color: #555; line-height: 1.5; }
+
+  /* ── REVIEWS ── */
+  .rating-hero {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 24px;
+    padding: 18px;
+    background: var(--black);
+    border-radius: 12px;
+    border: 2px solid var(--red);
+  }
+  .big-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 60px;
+    color: #f5c200;
+    line-height: 1;
+  }
+  .stars-row { color: #f5c200; font-size: 20px; letter-spacing: 2px; }
+  .review-sub { font-size: 12px; color: #888; margin-top: 4px; }
+
+  .review-card {
+    background: var(--white);
+    border-radius: 10px;
+    padding: 18px;
+    margin-bottom: 14px;
+    border-left: 4px solid var(--red);
+    box-shadow: 2px 2px 0 var(--black);
+  }
+  .review-stars { color: #f5c200; font-size: 14px; margin-bottom: 6px; }
+  .review-text { font-size: 14px; line-height: 1.6; color: #222; font-style: italic; }
+  .reviewer-name { font-size: 12px; color: #888; margin-top: 8px; font-weight: 600; }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--black); color: var(--white); text-align: center; padding: 56px 28px; }
+  .contact-section .label { color: #f5c200; }
+  .contact-section h2 { color: var(--white); }
+  .big-phone {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(38px, 10vw, 64px);
+    color: var(--red-light);
+    letter-spacing: 3px;
+    display: block;
+    margin: 12px 0 4px;
+  }
+  .email-line {
+    font-size: 15px;
+    color: #f5c200;
+    margin-top: 8px;
+  }
+  .address-line { font-size: 13px; color: #666; margin-top: 10px; }
+
+  .call-btn {
+    display: inline-block;
+    background: var(--red);
+    color: var(--white);
+    font-weight: 700;
+    font-size: 18px;
+    padding: 16px 48px;
+    border-radius: 6px;
+    text-decoration: none;
+    margin-top: 24px;
+    letter-spacing: 0.5px;
+    transition: background 0.2s;
+  }
+  .call-btn:hover { background: var(--red-light); }
+
+  /* ── FOOTER ── */
+  .footer {
+    background: #000;
+    text-align: center;
+    padding: 18px;
+    font-size: 12px;
+    color: #444;
+  }
+  .footer span { color: var(--red); }
+
+  /* ── SINCE BADGE ── */
+  .since-badge {
+    display: inline-block;
+    background: #f5c200;
+    color: #111;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 5px 14px;
+    border-radius: 20px;
+    margin-bottom: 10px;
+  }
+
+  /* ── CHECKER DIVIDER VERTICAL ── */
+  .checker-side {
+    position: absolute;
+    top: 0; bottom: 0; left: 0;
+    width: 8px;
+    background-image: repeating-linear-gradient(
+      180deg,
+      var(--black) 0, var(--black) 8px,
+      var(--white) 8px, var(--white) 16px
+    );
+  }
+</style>
+</head>
+<body>
+
+<!-- TOP CHECKER -->
+<div class="checker-band"></div>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-top">
+    <div class="since-badge">Serving Cody, WY since 2008</div>
+    <h1>CODY CAB LLC.</h1>
+    <p class="tagline">Your local taxi — always on time</p>
+  </div>
+
+  <!-- ROAD SCENE WITH ANIMATED CAB -->
+  <div class="road-scene">
+    <!-- smoke (positioned behind cab) -->
+    <div class="smoke-container" id="smokeEl">
+      <div class="puff puff1"></div>
+      <div class="puff puff2"></div>
+      <div class="puff puff3"></div>
+    </div>
+
+    <!-- CAB SVG -->
+    <div class="cab-wrapper" id="cabEl">
+      <svg viewBox="0 0 280 120" xmlns="http://www.w3.org/2000/svg" width="280" height="120">
+        <!-- Exhaust pipe -->
+        <rect x="4" y="78" width="18" height="6" rx="3" fill="#555"/>
+
+        <!-- Body -->
+        <rect x="20" y="50" width="220" height="56" rx="12" fill="#cc1a1a"/>
+
+        <!-- Checkered stripe -->
+        <clipPath id="bodyClip">
+          <rect x="20" y="75" width="220" height="18" rx="0"/>
+        </clipPath>
+        <g clip-path="url(#bodyClip)">
+          <rect x="20" y="75" width="220" height="18" fill="#fff"/>
+          <rect x="20" y="75" width="18" height="18" fill="#111"/>
+          <rect x="56" y="75" width="18" height="18" fill="#111"/>
+          <rect x="92" y="75" width="18" height="18" fill="#111"/>
+          <rect x="128" y="75" width="18" height="18" fill="#111"/>
+          <rect x="164" y="75" width="18" height="18" fill="#111"/>
+          <rect x="200" y="75" width="18" height="18" fill="#111"/>
+          <rect x="236" y="75" width="18" height="18" fill="#111"/>
+        </g>
+
+        <!-- Car roof cabin -->
+        <rect x="55" y="22" width="130" height="34" rx="10" fill="#bb1515"/>
+
+        <!-- TAXI sign on roof -->
+        <rect x="90" y="10" width="72" height="22" rx="5" fill="#f5c200"/>
+        <text x="126" y="26" font-family="'Bebas Neue', sans-serif" font-size="16" fill="#111" text-anchor="middle" letter-spacing="2">TAXI</text>
+
+        <!-- Windows -->
+        <rect x="63" y="28" width="44" height="24" rx="5" fill="#b3ddf0" opacity="0.85"/>
+        <rect x="117" y="28" width="58" height="24" rx="5" fill="#b3ddf0" opacity="0.85"/>
+
+        <!-- Driver silhouette in left window -->
+        <ellipse cx="95" cy="36" rx="9" ry="10" fill="#222"/>
+        <rect x="87" y="44" width="18" height="8" rx="3" fill="#222"/>
+        <!-- cap -->
+        <rect x="87" y="27" width="18" height="7" rx="3" fill="#333"/>
+        <!-- smile -->
+        <path d="M91 38 Q95 42 99 38" stroke="#fff" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+
+        <!-- Front bumper -->
+        <rect x="228" y="82" width="24" height="10" rx="5" fill="#888"/>
+        <!-- Headlight -->
+        <ellipse cx="246" cy="72" rx="9" ry="6" fill="#ffeaa0"/>
+        <ellipse cx="246" cy="72" rx="6" ry="4" fill="#fff"/>
+
+        <!-- Rear bumper -->
+        <rect x="18" y="82" width="18" height="10" rx="5" fill="#888"/>
+        <!-- Tail light -->
+        <ellipse cx="26" cy="72" rx="8" ry="5" fill="#ff4444"/>
+
+        <!-- Door handle -->
+        <rect x="140" y="68" width="20" height="4" rx="2" fill="#aa1010"/>
+        <rect x="86" y="68" width="20" height="4" rx="2" fill="#aa1010"/>
+
+        <!-- Front Wheel -->
+        <circle class="wheel" cx="195" cy="100" r="20" fill="#222"/>
+        <circle cx="195" cy="100" r="14" fill="#444"/>
+        <circle cx="195" cy="100" r="5" fill="#999"/>
+        <line x1="195" y1="86" x2="195" y2="114" stroke="#666" stroke-width="2.5"/>
+        <line x1="181" y1="100" x2="209" y2="100" stroke="#666" stroke-width="2.5"/>
+        <line x1="185" y1="90" x2="205" y2="110" stroke="#666" stroke-width="2"/>
+        <line x1="185" y1="110" x2="205" y2="90" stroke="#666" stroke-width="2"/>
+
+        <!-- Rear Wheel -->
+        <circle class="wheel" cx="65" cy="100" r="20" fill="#222"/>
+        <circle cx="65" cy="100" r="14" fill="#444"/>
+        <circle cx="65" cy="100" r="5" fill="#999"/>
+        <line x1="65" y1="86" x2="65" y2="114" stroke="#666" stroke-width="2.5"/>
+        <line x1="51" y1="100" x2="79" y2="100" stroke="#666" stroke-width="2.5"/>
+        <line x1="55" y1="90" x2="75" y2="110" stroke="#666" stroke-width="2"/>
+        <line x1="55" y1="110" x2="75" y2="90" stroke="#666" stroke-width="2"/>
+      </svg>
+    </div>
+
+    <!-- road -->
+    <div class="road">
+      <div class="road-line"></div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKER DIVIDER -->
+<div class="checker-band thin"></div>
+
+<!-- CTA BAR -->
+<div class="cta-bar">
+  <a href="tel:+13072728364">📞 Call Now to Book a Ride</a>
+  <p class="cta-sub">(307) 272-8364 · Available in Cody, WY</p>
+</div>
+
+<!-- CHECKER -->
+<div class="checker-band thin"></div>
+
+<!-- FEATURES -->
+<div class="section section-cream">
+  <p class="label">Why ride with us</p>
+  <h2>Local. Safe. Reliable.</h2>
+  <div class="features">
+    <div class="feature-card">
+      <span class="feature-icon">⏱️</span>
+      <h3>Always On Time</h3>
+      <p>Prompt pickups, every ride. No waiting around.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">🛡️</span>
+      <h3>Safe Drivers</h3>
+      <p>Professional, careful, and courteous behind the wheel.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">✨</span>
+      <h3>Clean Cabs</h3>
+      <p>Comfortable and well-maintained vehicles every time.</p>
+    </div>
+    <div class="feature-card">
+      <span class="feature-icon">📍</span>
+      <h3>Know the Area</h3>
+      <p>Airport, Yellowstone, downtown — we know every route.</p>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKER -->
+<div class="checker-band thin"></div>
+
+<!-- REVIEWS -->
+<div class="section section-black">
+  <p class="label">What people say</p>
+  <h2>Customer Reviews</h2>
+
+  <div class="rating-hero">
+    <div class="big-num">4.2</div>
+    <div>
+      <div class="stars-row">★★★★☆</div>
+      <div style="color:#ccc;font-size:13px;margin-top:4px;">Based on 15 Google reviews</div>
+    </div>
+  </div>
+
+  <div class="review-card">
+    <div class="review-stars">★★★★★</div>
+    <p class="review-text">"Always on time, great service, and the drivers always drive safe!!"</p>
+    <p class="reviewer-name">— Brittany Wilson</p>
+  </div>
+  <div class="review-card">
+    <div class="review-stars">★★★★★</div>
+    <p class="review-text">"Both Michael and Josh were on time, professional and the cab clean. Thank you to both for helping two FL gals get around Cody!"</p>
+    <p class="reviewer-name">— Judy Pizzo</p>
+  </div>
+  <div class="review-card">
+    <div class="review-stars">★★★★★</div>
+    <p class="review-text">"Fast, efficient and affordable. Definitely recommend!"</p>
+    <p class="reviewer-name">— Lisa Lane</p>
+  </div>
+  <div class="review-card">
+    <div class="review-stars">★★★★★</div>
+    <p class="review-text">"Very happy to have had their service after a 500+ mile motorcycle ride!"</p>
+    <p class="reviewer-name">— Linda Barter</p>
+  </div>
+</div>
+
+<!-- CHECKER -->
+<div class="checker-band thin"></div>
+
+<!-- CONTACT -->
+<div class="contact-section">
+  <p class="label">Get a ride today</p>
+  <h2>Ready to Go?</h2>
+  <p style="color:#aaa;font-size:14px;margin-top:-8px;">Give us a call — we'll get you there.</p>
+  <span class="big-phone">(307) 272-8364</span>
+  <p class="email-line">✉️ codycab.llc@gmail.com</p>
+  <p class="address-line">📍 123 Rd 2Bc, Cody, WY 82414</p>
+  <a href="tel:+13072728364" class="call-btn">Call Now</a>
+</div>
+
+<!-- CHECKER -->
+<div class="checker-band"></div>
+
+<!-- FOOTER -->
+<div class="footer">
+  © 2025 <span>Cody Cab LLC</span> · Cody, Wyoming · Taxi service since 2008
+</div>
+
+<script>
+  // After the cab drives in, offset smoke to follow exhaust pipe position
+  const cab = document.getElementById('cabEl');
+  const smoke = document.getElementById('smokeEl');
+  // sync smoke left offset to match the cab animation destination
+  setTimeout(() => {
+    const cabRect = cab.getBoundingClientRect();
+    const sceneRect = cab.parentElement.getBoundingClientRect();
+    smoke.style.animation = 'none';
+    smoke.style.left = (cab.offsetLeft - 50) + 'px';
+  }, 2250);
+</script>
+
+</body>
+</html>
